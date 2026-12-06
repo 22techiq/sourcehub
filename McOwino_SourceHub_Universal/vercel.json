@@ -1,0 +1,1 @@
+{"version":2,"rewrites":[{"source":"/embed.js","destination":"/public/embed.js"},{"source":"/success.html","destination":"/public/success.html"}]}

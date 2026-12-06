@@ -1,0 +1,2 @@
+const {json,backend}=require("./_shared");
+module.exports=async(req,res)=>{if(req.method!=="GET")return json(res,405,{ok:false,error:"Method not allowed"});try{const ref=String(req.query.ref||"");if(!/^[A-Z0-9_-]{8,100}$/i.test(ref))return json(res,400,{ok:false,error:"Invalid reference"});const d=await backend("getOrderStatus",{apiRef:ref});return json(res,200,{ok:true,status:d.status})}catch(e){return json(res,404,{ok:false,error:"Order not found"})}};

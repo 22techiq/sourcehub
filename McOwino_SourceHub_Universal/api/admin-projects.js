@@ -1,0 +1,3 @@
+const {json,backend}=require("./_shared");
+const equal=(a,b)=>{a=Buffer.from(String(a||""));b=Buffer.from(String(b||""));return a.length===b.length&&require("crypto").timingSafeEqual(a,b)};
+module.exports=async(req,res)=>{if(!equal(req.headers["x-admin-key"],process.env.ADMIN_API_KEY))return json(res,401,{ok:false,error:"Unauthorized"});try{if(req.method==="GET")return json(res,200,await backend("adminListProjects",{}));if(req.method==="POST")return json(res,200,await backend("adminSaveProject",req.body||{}));return json(res,405,{ok:false,error:"Method not allowed"})}catch(e){return json(res,500,{ok:false,error:e.message})}};

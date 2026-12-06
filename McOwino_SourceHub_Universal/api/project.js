@@ -1,0 +1,2 @@
+const {json,backend}=require("./_shared");
+module.exports=async(req,res)=>{if(req.method!=="GET")return json(res,405,{ok:false,error:"Method not allowed"});try{const id=String(req.query.projectId||"");if(!/^[\w-]{2,80}$/.test(id))return json(res,400,{ok:false,error:"Invalid project ID"});const d=await backend("getPublicProject",{projectId:id});return json(res,200,{ok:true,project:d.project})}catch(e){return json(res,404,{ok:false,error:e.message})}};
